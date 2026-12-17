@@ -187,7 +187,10 @@ export function Contact() {
   const whatsappDisabled = isPlaceholderValue(config.contact.whatsappNumber);
   const directionsDisabled = isPlaceholderValue(config.contact.googleMapsDirectionsUrl);
   const igDisabled = isPlaceholderValue(config.contact.social.instagramUrl);
-  const fbDisabled = isPlaceholderValue(config.contact.social.facebookUrl);
+  const facebookUrl = config.contact.social.facebookUrl?.trim() ?? '';
+  const showFacebook = facebookUrl !== '' && !isPlaceholderValue(facebookUrl);
+  const facebookHandle =
+    config.contact.social.facebookHandle?.trim() || config.brand.name;
   const hasMapEmbed = Boolean(
     config.contact.googleMapsEmbedUrl &&
     !isPlaceholderValue(config.contact.googleMapsEmbedUrl)
@@ -373,20 +376,15 @@ export function Contact() {
                   </a>
                 )}
 
-                {fbDisabled ? (
-                  <span className="inline-flex items-center gap-2 min-h-11 text-brand-charcoal/55">
-                    <Facebook className="w-4 h-4" aria-hidden="true" />
-                    <span>{config.contact.social.facebookHandle}</span>
-                  </span>
-                ) : (
+                {showFacebook && (
                   <a
-                    href={config.contact.social.facebookUrl}
+                    href={facebookUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 min-h-11 text-brand-charcoal hover:text-brand-gold-deep transition-colors"
                   >
                     <Facebook className="w-4 h-4" aria-hidden="true" />
-                    <span>{config.contact.social.facebookHandle}</span>
+                    <span>{facebookHandle}</span>
                   </a>
                 )}
               </div>

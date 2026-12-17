@@ -31,7 +31,7 @@ function buildRestaurantJsonLd(siteUrl: string): Record<string, unknown> {
     );
 
   const sameAs = [cfg.contact.social.instagramUrl, cfg.contact.social.facebookUrl].filter(
-    (url) => url && !isPlaceholder(url)
+    (url): url is string => typeof url === 'string' && !isPlaceholder(url)
   );
 
   return {

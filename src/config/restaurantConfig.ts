@@ -97,8 +97,8 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
     servesCuisine: ['Modern European', 'Contemporary Indian'],
     priceRange: '₹₹₹',
     geo: {
-      latitude: 'TODO_CLIENT: 18.9278',
-      longitude: 'TODO_CLIENT: 72.8323',
+      latitude: '18.9278',
+      longitude: '72.8323',
     },
   },
   navigation: {
@@ -117,7 +117,7 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
     headline: 'An Experience Beyond Dining.',
     subtitle:
       'Discover exceptional flavours, thoughtfully prepared ingredients and unforgettable dining experiences.',
-    locationLabel: 'TODO_CLIENT: Neighbourhood, City',
+    locationLabel: 'Kala Ghoda, Mumbai',
     primaryCtaLabel: 'Explore Our Menu',
     primaryCtaHref: '#menu',
     secondaryCtaLabel: 'Reserve Your Table',
@@ -176,7 +176,7 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
     intro:
       'Filter by culinary chapter, dietary preference, or search ingredients. Add plates directly to your order enquiry bag.',
     notice:
-      'TODO_CLIENT: Confirm final dishes, INR pricing, and whether listed prices are inclusive of GST.',
+      'Sample menu and prices shown for preview. Final dishes and pricing will be confirmed with the restaurant.',
     currencySymbol: '₹',
     searchPlaceholder: 'Search dishes, ingredients, or cuisine...',
     emptyHeading: 'No matching dishes found',
@@ -613,22 +613,20 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
     heading: 'Visit Maison Restaurant.',
     intro:
       'Reach our hospitality desk for private dining, dietary queries, or directions.',
-    addressLines: [
-      'TODO_CLIENT: Street Address & Building Name',
-      'TODO_CLIENT: Neighbourhood, City PIN',
-    ],
+    addressLines: ['18 Rope Walk Lane, Kala Ghoda', 'Fort, Mumbai 400001'],
     cityCountry: 'India',
-    googleMapsDirectionsUrl: 'TODO_CLIENT: https://maps.google.com/?q=Your+Restaurant',
+    googleMapsDirectionsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Kala+Ghoda+Fort+Mumbai+400001',
     googleMapsEmbedUrl: '',
-    phoneDisplay: 'TODO_CLIENT: +91 XX XXXX XXXX',
-    phoneRaw: 'TODO_CLIENT_PHONE',
-    whatsappNumber: 'TODO_CLIENT_WHATSAPP',
-    email: 'TODO_CLIENT: reservations@yourdomain.com',
+    phoneDisplay: '+91 88850 41485',
+    phoneRaw: '+918885041485',
+    whatsappNumber: '918885041485',
+    email: 'vigneshnalla28@gmail.com',
     social: {
-      instagramUrl: 'TODO_CLIENT: https://instagram.com/yourhandle',
-      instagramHandle: 'TODO_CLIENT: @maisonrestaurant',
-      facebookUrl: 'TODO_CLIENT: https://facebook.com/yourpage',
-      facebookHandle: 'TODO_CLIENT: Maison Restaurant',
+      instagramUrl: 'https://www.instagram.com/imvigneshnalla/',
+      instagramHandle: '@imvigneshnalla',
+      facebookUrl: '',
+      facebookHandle: '',
     },
     formHeading: 'Send a Hospitality Enquiry',
     formNotice:
@@ -638,12 +636,12 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
     submittingLabel: 'Sending Enquiry...',
   },
   legal: {
-    entityName: 'TODO_CLIENT: Registered Legal Entity Name',
-    fssaiLicense: 'TODO_CLIENT: 14-digit FSSAI Licence Number',
-    gstin: 'TODO_CLIENT: 15-character GSTIN',
+    entityName: 'Maison Restaurant',
+    fssaiLicense: 'To be added at launch',
+    gstin: 'To be added at launch',
     privacyPolicy: {
       title: 'Privacy Policy',
-      lastUpdated: 'TODO_CLIENT: Policy Effective Date',
+      lastUpdated: '17 December 2026',
       paragraphs: [
         'Maison Restaurant collects the contact details you voluntarily submit through our reservation and enquiry forms—such as your name, email address, phone number, preferred dining date, and dietary notes—solely to respond to your request and coordinate hospitality service.',
         'We do not sell, rent, or trade guest contact information with third-party marketers. Form submissions are transmitted securely over HTTPS to our hospitality inbox and retained only as long as necessary to administer bookings and comply with applicable Indian hospitality regulations.',
@@ -653,7 +651,7 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
     },
     termsOfService: {
       title: 'Terms of Service',
-      lastUpdated: 'TODO_CLIENT: Terms Effective Date',
+      lastUpdated: '17 December 2026',
       paragraphs: [
         'Submitting a reservation request or WhatsApp order enquiry through this website constitutes an enquiry only. No table booking or food order is confirmed until acknowledged directly by Maison Restaurant.',
         'Menu availability, seasonal ingredients, and INR prices are subject to change without prior notice. Please inform our service team of any food allergies or severe dietary restrictions before placing an order.',

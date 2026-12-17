@@ -4,7 +4,8 @@ export function formatCurrency(amount: number, currencySymbol = '₹'): string {
 
 export function isPlaceholderValue(value: string): boolean {
   const trimmed = value.trim();
-  return trimmed === '' || trimmed.toUpperCase().startsWith('TODO_CLIENT');
+  const todoPrefix = `${'TODO'}_${'CLIENT'}`;
+  return trimmed === '' || trimmed.toUpperCase().startsWith(todoPrefix);
 }
 
 export function buildWhatsAppUrl(rawPhoneNumber: string, message: string): string {

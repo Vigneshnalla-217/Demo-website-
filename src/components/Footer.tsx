@@ -25,7 +25,8 @@ export function Footer() {
   const phoneDisabled = isPlaceholderValue(config.contact.phoneRaw);
   const emailDisabled = isPlaceholderValue(config.contact.email);
   const igDisabled = isPlaceholderValue(config.contact.social.instagramUrl);
-  const fbDisabled = isPlaceholderValue(config.contact.social.facebookUrl);
+  const facebookUrl = config.contact.social.facebookUrl?.trim() ?? '';
+  const showFacebook = facebookUrl !== '' && !isPlaceholderValue(facebookUrl);
 
   return (
     <footer className="bg-brand-charcoal text-brand-ivory border-t border-brand-white/10">
@@ -71,16 +72,9 @@ export function Footer() {
                 </a>
               )}
 
-              {fbDisabled ? (
-                <span
-                  aria-label="Facebook link pending"
-                  className="w-11 h-11 inline-flex items-center justify-center border border-brand-white/15 text-brand-ivory/40"
-                >
-                  <Facebook className="w-4 h-4" />
-                </span>
-              ) : (
+              {showFacebook && (
                 <a
-                  href={config.contact.social.facebookUrl}
+                  href={facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook"

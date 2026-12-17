@@ -255,8 +255,8 @@ export interface RestaurantConfig {
     social: {
       instagramUrl: string;
       instagramHandle: string;
-      facebookUrl: string;
-      facebookHandle: string;
+      facebookUrl?: string;
+      facebookHandle?: string;
     };
     formHeading: string;
     formNotice: string;

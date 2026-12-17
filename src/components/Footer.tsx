@@ -1,10 +1,31 @@
 import { Facebook, Instagram, Mail, MapPin, Phone } from 'lucide-react';
 import { useRestaurant } from '../context/RestaurantContext';
-import { scrollToSection } from '../utils/formatters';
+import { isPlaceholderValue, scrollToSection } from '../utils/formatters';
+import { formatOpeningHoursGroups } from '../utils/hours';
 import { BrandMark } from './BrandMark';
 
 export function Footer() {
-  const { config } = useRestaurant();
+  const { config, openLegalPage } = useRestaurant();
+  const hoursGroups = formatOpeningHoursGroups(config.openingHoursSchedule);
+
+  const openPrivacy = () => {
+    if (typeof window !== 'undefined' && window.history?.replaceState) {
+      window.history.replaceState(null, '', '/privacy');
+    }
+    openLegalPage('privacy');
+  };
+
+  const openTerms = () => {
+    if (typeof window !== 'undefined' && window.history?.replaceState) {
+      window.history.replaceState(null, '', '/terms');
+    }
+    openLegalPage('terms');
+  };
+
+  const phoneDisabled = isPlaceholderValue(config.contact.phoneRaw);
+  const emailDisabled = isPlaceholderValue(config.contact.email);
+  const igDisabled = isPlaceholderValue(config.contact.social.instagramUrl);
+  const fbDisabled = isPlaceholderValue(config.contact.social.facebookUrl);
 
   return (
     <footer className="bg-brand-charcoal text-brand-ivory border-t border-brand-white/10">
@@ -18,7 +39,7 @@ export function Footer() {
                 e.preventDefault();
                 scrollToSection('#home');
               }}
-              className="inline-flex items-center gap-3"
+              className="inline-flex items-center gap-3 min-h-11"
             >
               <BrandMark monogram={config.brand.monogram} tone="light" />
               <span className="font-editorial text-2xl font-semibold text-brand-white">
@@ -31,24 +52,43 @@ export function Footer() {
             </p>
 
             <div className="pt-2 flex items-center gap-4">
-              <a
-                href={config.contact.social.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="w-10 h-10 inline-flex items-center justify-center border border-brand-white/20 text-brand-ivory hover:border-brand-gold hover:text-brand-gold transition-colors"
-              >
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a
-                href={config.contact.social.facebookUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="w-10 h-10 inline-flex items-center justify-center border border-brand-white/20 text-brand-ivory hover:border-brand-gold hover:text-brand-gold transition-colors"
-              >
-                <Facebook className="w-4 h-4" />
-              </a>
+              {igDisabled ? (
+                <span
+                  aria-label="Instagram link pending"
+                  className="w-11 h-11 inline-flex items-center justify-center border border-brand-white/15 text-brand-ivory/40"
+                >
+                  <Instagram className="w-4 h-4" />
+                </span>
+              ) : (
+                <a
+                  href={config.contact.social.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="w-11 h-11 inline-flex items-center justify-center border border-brand-white/20 text-brand-ivory hover:border-brand-gold hover:text-brand-gold transition-colors"
+                >
+                  <Instagram className="w-4 h-4" />
+                </a>
+              )}
+
+              {fbDisabled ? (
+                <span
+                  aria-label="Facebook link pending"
+                  className="w-11 h-11 inline-flex items-center justify-center border border-brand-white/15 text-brand-ivory/40"
+                >
+                  <Facebook className="w-4 h-4" />
+                </span>
+              ) : (
+                <a
+                  href={config.contact.social.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="w-11 h-11 inline-flex items-center justify-center border border-brand-white/20 text-brand-ivory hover:border-brand-gold hover:text-brand-gold transition-colors"
+                >
+                  <Facebook className="w-4 h-4" />
+                </a>
+              )}
             </div>
           </div>
 
@@ -57,7 +97,7 @@ export function Footer() {
             <h2 className="text-xs font-semibold tracking-[0.18em] uppercase text-brand-gold">
               Explore
             </h2>
-            <ul className="space-y-2.5 text-sm text-brand-beige/80">
+            <ul className="space-y-1 text-sm text-brand-beige/80">
               {config.navigation.links.map((link) => (
                 <li key={link.href}>
                   <a
@@ -66,7 +106,7 @@ export function Footer() {
                       e.preventDefault();
                       scrollToSection(link.href);
                     }}
-                    className="hover:text-brand-white transition-colors"
+                    className="inline-flex items-center min-h-11 hover:text-brand-white transition-colors"
                   >
                     {link.label}
                   </a>
@@ -79,7 +119,7 @@ export function Footer() {
                     e.preventDefault();
                     scrollToSection('#reservations');
                   }}
-                  className="hover:text-brand-white transition-colors"
+                  className="inline-flex items-center min-h-11 hover:text-brand-white transition-colors"
                 >
                   Reservations
                 </a>
@@ -93,7 +133,7 @@ export function Footer() {
               Hours
             </h2>
             <dl className="space-y-2.5 text-sm text-brand-beige/80">
-              {config.contact.openingHours.map((entry) => (
+              {hoursGroups.map((entry) => (
                 <div key={entry.days}>
                   <dt className="font-medium text-brand-white">{entry.days}</dt>
                   <dd className="text-xs text-brand-beige/70 tabular-nums mt-0.5">
@@ -120,31 +160,73 @@ export function Footer() {
                 </address>
               </div>
 
-              <a
-                href={`tel:${config.contact.phoneRaw}`}
-                className="flex items-center gap-2.5 hover:text-brand-white transition-colors tabular-nums"
-              >
-                <Phone className="w-4 h-4 text-brand-gold shrink-0" aria-hidden="true" />
-                <span>{config.contact.phoneDisplay}</span>
-              </a>
+              {phoneDisabled ? (
+                <div className="flex items-center gap-2.5 tabular-nums">
+                  <Phone
+                    className="w-4 h-4 text-brand-gold shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{config.contact.phoneDisplay}</span>
+                </div>
+              ) : (
+                <a
+                  href={`tel:${config.contact.phoneRaw}`}
+                  className="flex items-center gap-2.5 min-h-11 hover:text-brand-white transition-colors tabular-nums"
+                >
+                  <Phone
+                    className="w-4 h-4 text-brand-gold shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{config.contact.phoneDisplay}</span>
+                </a>
+              )}
 
-              <a
-                href={`mailto:${config.contact.email}`}
-                className="flex items-center gap-2.5 hover:text-brand-white transition-colors break-all"
-              >
-                <Mail className="w-4 h-4 text-brand-gold shrink-0" aria-hidden="true" />
-                <span>{config.contact.email}</span>
-              </a>
+              {emailDisabled ? (
+                <div className="flex items-center gap-2.5 break-all">
+                  <Mail className="w-4 h-4 text-brand-gold shrink-0" aria-hidden="true" />
+                  <span>{config.contact.email}</span>
+                </div>
+              ) : (
+                <a
+                  href={`mailto:${config.contact.email}`}
+                  className="flex items-center gap-2.5 min-h-11 hover:text-brand-white transition-colors break-all"
+                >
+                  <Mail className="w-4 h-4 text-brand-gold shrink-0" aria-hidden="true" />
+                  <span>{config.contact.email}</span>
+                </a>
+              )}
             </div>
           </div>
         </div>
 
-        {/* Quiet Copyright Bar */}
-        <div className="mt-14 pt-6 border-t border-brand-white/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-brand-beige/60">
-          <p>
-            © {new Date().getFullYear()} {config.brand.copyrightText}
-          </p>
-          <p>Configurable Hospitality Architecture · Sample Showcase</p>
+        {/* Legal Registrations & Copyright Bar */}
+        <div className="mt-14 pt-6 border-t border-brand-white/12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 text-xs text-brand-beige/70">
+          <div className="space-y-1">
+            <p>
+              © {new Date().getFullYear()} {config.brand.copyrightText}
+            </p>
+            <p className="tabular-nums">
+              {config.legal.entityName} · FSSAI Lic. No. {config.legal.fssaiLicense} ·
+              GSTIN: {config.legal.gstin}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={openPrivacy}
+              className="min-h-11 px-1 text-brand-beige/80 hover:text-brand-white underline underline-offset-4 transition-colors"
+            >
+              Privacy Policy
+            </button>
+            <button
+              type="button"
+              onClick={openTerms}
+              className="min-h-11 px-1 text-brand-beige/80 hover:text-brand-white underline underline-offset-4 transition-colors"
+            >
+              Terms of Service
+            </button>
+          </div>
         </div>
       </div>
     </footer>

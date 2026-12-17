@@ -4,7 +4,8 @@ interface BrandMarkProps {
 }
 
 export function BrandMark({ monogram, tone = 'dark' }: BrandMarkProps) {
-  const borderColor = tone === 'light' ? 'border-brand-ivory/60' : 'border-brand-charcoal/40';
+  const borderColor =
+    tone === 'light' ? 'border-brand-ivory/60' : 'border-brand-charcoal/40';
   const accentCorner = tone === 'light' ? 'text-brand-gold' : 'text-brand-gold-deep';
   const textColor = tone === 'light' ? 'text-brand-white' : 'text-brand-charcoal';
 

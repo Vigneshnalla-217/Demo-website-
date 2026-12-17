@@ -7,6 +7,10 @@ import { EditorialImage } from './EditorialImage';
 export function Offers() {
   const { config, setPrefilledReservationNote } = useRestaurant();
 
+  if (config.offers.items.length === 0) {
+    return null;
+  }
+
   const handleOfferInquiry = (inquiryNote: string) => {
     setPrefilledReservationNote(inquiryNote);
     scrollToSection('#reservations');
@@ -19,7 +23,7 @@ export function Offers() {
       className="bg-brand-charcoal text-brand-ivory py-20 md:py-28 border-b border-brand-white/10"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 pb-8 border-b border-brand-white/12">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-[0.18em] uppercase text-brand-gold mb-3">
               {config.offers.eyebrow}
@@ -37,10 +41,6 @@ export function Offers() {
           </div>
         </div>
 
-        <p className="text-xs text-brand-beige/65 pb-6 border-b border-brand-white/12 mb-10">
-          {config.offers.demoNotice}
-        </p>
-
         <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
           {config.offers.items.map((offer, idx) => (
             <motion.article
@@ -49,12 +49,13 @@ export function Offers() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-              className="group bg-[#1F1F1F] border border-brand-white/12 flex flex-col overflow-hidden"
+              className="group bg-brand-surface-dark border border-brand-white/12 flex flex-col overflow-hidden"
             >
-              <div className="relative aspect-[16/10] overflow-hidden bg-[#262626]">
+              <div className="relative aspect-[16/10] overflow-hidden bg-brand-surface-dark-elevated">
                 <EditorialImage
-                  src={offer.image}
+                  imageKey={offer.imageKey}
                   alt={offer.imageAlt}
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   fallbackTitle={offer.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
@@ -92,9 +93,9 @@ export function Offers() {
                   <button
                     type="button"
                     onClick={() => handleOfferInquiry(offer.inquiryNote)}
-                    className="min-h-10 inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-brand-gold hover:text-brand-white transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-brand-gold"
+                    className="min-h-11 inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-brand-gold hover:text-brand-white transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-brand-gold"
                   >
-                    <span>Inquire for This Table</span>
+                    <span>{config.offers.ctaLabel}</span>
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>

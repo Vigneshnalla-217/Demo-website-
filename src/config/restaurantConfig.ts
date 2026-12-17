@@ -1,39 +1,74 @@
-import heroDiningImg from '../assets/images/hero_maison_dining_1794329751587.jpg';
-import aboutInteriorImg from '../assets/images/about_maison_interior_1794329752754.jpg';
-import chefPlatingImg from '../assets/images/chef_plating_kitchen_1794329753934.jpg';
-import truffleKulchaImg from '../assets/images/dish_truffle_kulcha_1794329753120.jpg';
-import saffronSeaBassImg from '../assets/images/dish_saffron_sea_bass_1794329754000.jpg';
-import lambRoganJusImg from '../assets/images/dish_lamb_rogan_jus_1794329754518.jpg';
-import chocolateChaiTartImg from '../assets/images/dish_chocolate_chai_tart_1794329755472.jpg';
-import heirloomBurrataImg from '../assets/images/dish_burrata_heirloom_1794329755441.jpg';
-import truffleDimsumImg from '../assets/images/dish_dimsum_truffle_1794329756268.jpg';
-import saffronRisottoImg from '../assets/images/dish_saffron_risotto_1794329755996.jpg';
-import wokNoodlesImg from '../assets/images/dish_wok_noodles_1794329757557.jpg';
-import malabarBiryaniImg from '../assets/images/dish_malabar_biryani_1794329757524.jpg';
-import botanicalCocktailImg from '../assets/images/drink_botanical_cocktail_1794329758127.jpg';
-import tamarindSpritzImg from '../assets/images/drink_tamarind_spritz_1794329758352.jpg';
+import type { RestaurantConfig, WeekdaySchedule } from '../types/restaurant.ts';
 
-import { RestaurantConfig } from '../types/restaurant';
+const TUE_TO_FRI_WINDOWS: WeekdaySchedule['windows'] = [
+  {
+    service: 'Lunch',
+    displayOpen: '12:00 PM',
+    displayClose: '3:30 PM',
+    displayRange: '12:00 PM – 3:30 PM',
+    schemaOpen24: '12:00',
+    schemaClose24: '15:30',
+    slots: [
+      { label: '12:30 PM (Lunch)', time24: '12:30' },
+      { label: '1:30 PM (Lunch)', time24: '13:30' },
+      { label: '2:30 PM (Late Lunch)', time24: '14:30' },
+    ],
+  },
+  {
+    service: 'Dinner',
+    displayOpen: '7:00 PM',
+    displayClose: '11:30 PM',
+    displayRange: '7:00 PM – 11:30 PM',
+    schemaOpen24: '19:00',
+    schemaClose24: '23:30',
+    slots: [
+      { label: '7:00 PM (First Seating)', time24: '19:00' },
+      { label: '8:00 PM (Prime Evening)', time24: '20:00' },
+      { label: '9:15 PM (Late Evening)', time24: '21:15' },
+      { label: '10:00 PM (Nightcap Seating)', time24: '22:00' },
+    ],
+  },
+];
 
-/**
- * Centralized Restaurant Configuration
- * ---------------------------------------------------------------------------
- * Update this single object to rebrand and customize the entire website
- * for any restaurant client (name, logo monogram, palette, typography, hero,
- * story, menu items, pricing, photographs, offers, reservation limits, and
- * contact / WhatsApp details).
- */
+const WEEKEND_WINDOWS: WeekdaySchedule['windows'] = [
+  {
+    service: 'Lunch',
+    displayOpen: '12:00 PM',
+    displayClose: '4:00 PM',
+    displayRange: '12:00 PM – 4:00 PM',
+    schemaOpen24: '12:00',
+    schemaClose24: '16:00',
+    slots: [
+      { label: '12:30 PM (Lunch)', time24: '12:30' },
+      { label: '1:30 PM (Lunch)', time24: '13:30' },
+      { label: '2:45 PM (Afternoon Seating)', time24: '14:45' },
+    ],
+  },
+  {
+    service: 'Dinner',
+    displayOpen: '6:30 PM',
+    displayClose: '11:45 PM',
+    displayRange: '6:30 PM – 11:45 PM',
+    schemaOpen24: '18:30',
+    schemaClose24: '23:45',
+    slots: [
+      { label: '6:45 PM (Early Evening)', time24: '18:45' },
+      { label: '8:00 PM (Prime Evening)', time24: '20:00' },
+      { label: '9:15 PM (Late Evening)', time24: '21:15' },
+      { label: '10:15 PM (Nightcap Seating)', time24: '22:15' },
+    ],
+  },
+];
+
 export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
   brand: {
     name: 'Maison Restaurant',
     shortWordmark: 'Maison',
     monogram: 'M',
-    established: 'Est. Demo Concept',
-    demoBannerText:
-      'Maison Restaurant · Fictional hospitality showcase demonstrating customizable menus, reservations, and WhatsApp enquiries.',
+    tagline: 'Modern European & Contemporary Indian Hospitality',
     footerIntro:
-      'An editorial dining concept bringing together European culinary craft and the warmth of contemporary Indian hospitality.',
-    copyrightText: 'Maison Restaurant · Fictional Hospitality Demo',
+      'An intimate dining room bringing together classical European culinary craft and the warmth of contemporary Indian hospitality.',
+    copyrightText: 'Maison Restaurant. All rights reserved.',
   },
   theme: {
     colors: {
@@ -41,12 +76,29 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
       ivory: '#F6F1E8',
       gold: '#C5A46D',
       goldAccessible: '#806230',
+      goldHover: '#D4B681',
       beige: '#E5D9C8',
       white: '#FFFFFF',
+      surfaceDark: '#1F1F1F',
+      surfaceDarkElevated: '#262626',
+      success: '#15803D',
+      danger: '#991B1B',
     },
     typography: {
-      serifFont: '"Cormorant Garamond", Georgia, serif',
-      sansFont: '"Plus Jakarta Sans", system-ui, -apple-system, sans-serif',
+      serifFont: '"Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif',
+      sansFont:
+        '"Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif',
+    },
+  },
+  seo: {
+    title: 'Maison Restaurant — Fine Dining in Mumbai',
+    description:
+      'Modern European and contemporary Indian fine dining at Maison Restaurant. View our seasonal menu, reserve a table, or send an order enquiry.',
+    servesCuisine: ['Modern European', 'Contemporary Indian'],
+    priceRange: '₹₹₹',
+    geo: {
+      latitude: 'TODO_CLIENT: 18.9278',
+      longitude: 'TODO_CLIENT: 72.8323',
     },
   },
   navigation: {
@@ -59,18 +111,19 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
     ],
     primaryCtaLabel: 'Reserve Table',
     primaryCtaHref: '#reservations',
+    orderBagLabel: 'Order Bag',
   },
   hero: {
     headline: 'An Experience Beyond Dining.',
     subtitle:
       'Discover exceptional flavours, thoughtfully prepared ingredients and unforgettable dining experiences.',
-    locationLabel: 'Kala Ghoda, Mumbai · Demo Showcase',
-    openingHoursSummary: 'Tue – Sun · 12:00 PM – 11:30 PM',
+    locationLabel: 'TODO_CLIENT: Neighbourhood, City',
     primaryCtaLabel: 'Explore Our Menu',
     primaryCtaHref: '#menu',
     secondaryCtaLabel: 'Reserve Your Table',
     secondaryCtaHref: '#reservations',
-    image: heroDiningImg,
+    scrollPrompt: 'Scroll to explore',
+    imageKey: 'hero',
     imageAlt:
       'Candlelit fine-dining table at Maison Restaurant with seared signature course, linen runner, and crystal glassware',
   },
@@ -102,7 +155,7 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
           'Thoughtful table pacing and tailored dietary care across lunch, tasting dinner, and private tables.',
       },
     ],
-    image: aboutInteriorImg,
+    imageKey: 'about',
     imageAlt:
       'Sunlight streaming through arched windows inside Maison Restaurant dining room with dark walnut wood and crisp ivory table linen',
     caption: 'The Main Dining Salon · Arched limestone colonnade & natural daylight',
@@ -111,16 +164,30 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
     eyebrow: 'Curated Signatures',
     heading: 'Four Plates That Define Our Kitchen.',
     intro:
-      'Illustrative signature dishes from our sample menu, crafted to showcase balanced spice, texture, and seasonal presentation.',
+      'Signature dishes crafted to showcase balanced spice, texture, and seasonal presentation.',
+    exploreLinkLabel: 'Explore Full Menu',
+    bestsellerLabel: 'Bestseller',
+    chefSpecialLabel: "Chef's Special",
+    addButtonLabel: 'Add to Order',
   },
   menu: {
     eyebrow: 'Digital Menu & Ordering',
     heading: 'Seasonal Kitchen Catalogue.',
     intro:
       'Filter by culinary chapter, dietary preference, or search ingredients. Add plates directly to your order enquiry bag.',
-    demoNotice:
-      'Sample Demo Menu — All dishes, culinary descriptions, and INR prices below are illustrative demonstration content.',
+    notice:
+      'TODO_CLIENT: Confirm final dishes, INR pricing, and whether listed prices are inclusive of GST.',
     currencySymbol: '₹',
+    searchPlaceholder: 'Search dishes, ingredients, or cuisine...',
+    emptyHeading: 'No matching dishes found',
+    emptyBody:
+      'Try clearing your search keyword or switching to another culinary category.',
+    emptyResetLabel: 'Show All Dishes',
+    dietaryLabels: {
+      all: 'All Dishes',
+      veg: 'Veg Only',
+      nonVeg: 'Non-Veg',
+    },
     categories: [
       'All',
       'Starters',
@@ -144,8 +211,9 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
         isBestseller: true,
         isChefSpecial: true,
         courseNote: 'Signature Starter',
-        image: truffleKulchaImg,
-        imageAlt: 'Blistered wild mushroom and black truffle kulcha served with whipped garlic labneh',
+        imageKey: 'truffleKulcha',
+        imageAlt:
+          'Blistered wild mushroom and black truffle kulcha served with whipped garlic labneh',
       },
       {
         id: 'sig-saffron-seabass',
@@ -158,8 +226,9 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
         isSignature: true,
         isChefSpecial: true,
         courseNote: 'Signature Main',
-        image: saffronSeaBassImg,
-        imageAlt: 'Crispy-skinned sea bass fillet in golden saffron coconut velouté with charred asparagus',
+        imageKey: 'saffronSeaBass',
+        imageAlt:
+          'Crispy-skinned sea bass fillet in golden saffron coconut velouté with charred asparagus',
       },
       {
         id: 'sig-lamb-rogan',
@@ -172,8 +241,9 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
         isSignature: true,
         isBestseller: true,
         courseNote: 'Signature Main',
-        image: lambRoganJusImg,
-        imageAlt: 'Herb-crusted braised lamb rack chops with pomegranate jus and parsnip purée',
+        imageKey: 'lambRoganJus',
+        imageAlt:
+          'Herb-crusted braised lamb rack chops with pomegranate jus and parsnip purée',
       },
       {
         id: 'sig-chai-tart',
@@ -186,8 +256,9 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
         isSignature: true,
         isBestseller: true,
         courseNote: 'Signature Dessert',
-        image: chocolateChaiTartImg,
-        imageAlt: 'Dark chocolate and cardamom chai ganache tart garnished with edible gold leaf and pistachios',
+        imageKey: 'chocolateChaiTart',
+        imageAlt:
+          'Dark chocolate and cardamom chai ganache tart garnished with edible gold leaf and pistachios',
       },
       {
         id: 'starter-burrata',
@@ -199,8 +270,9 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
         dietary: 'veg',
         isBestseller: true,
         courseNote: 'Cold Starter',
-        image: heirloomBurrataImg,
-        imageAlt: 'Fresh Pugliese burrata with blistered heirloom tomatoes and grilled sourdough',
+        imageKey: 'burrataHeirloom',
+        imageAlt:
+          'Fresh Pugliese burrata with blistered heirloom tomatoes and grilled sourdough',
       },
       {
         id: 'starter-crystal-dimsum',
@@ -212,8 +284,9 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
         dietary: 'veg',
         isChefSpecial: true,
         courseNote: 'Steamed Dim Sum',
-        image: truffleDimsumImg,
-        imageAlt: 'Translucent crystal dumplings in bamboo steamer with chili dipping oil',
+        imageKey: 'dimsumTruffle',
+        imageAlt:
+          'Translucent crystal dumplings in bamboo steamer with chili dipping oil',
       },
       {
         id: 'indian-royal-biryani',
@@ -225,8 +298,9 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
         dietary: 'veg',
         isBestseller: true,
         courseNote: 'Handi Dum',
-        image: malabarBiryaniImg,
-        imageAlt: 'Traditional brass handi biryani sealed with golden pastry crust and topped with rose petals',
+        imageKey: 'malabarBiryani',
+        imageAlt:
+          'Traditional brass handi biryani sealed with golden pastry crust and topped with rose petals',
       },
       {
         id: 'indian-awadhi-lamb-biryani',
@@ -238,7 +312,7 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
         dietary: 'non-veg',
         isChefSpecial: true,
         courseNote: 'Handi Dum',
-        image: malabarBiryaniImg,
+        imageKey: 'malabarBiryani',
         imageAlt: 'Aromatic slow-cooked Awadhi saffron biryani in brass handi pot',
       },
       {
@@ -251,8 +325,9 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
         dietary: 'veg',
         isBestseller: true,
         courseNote: 'Wok & Noodle',
-        image: wokNoodlesImg,
-        imageAlt: 'Hand-pulled dan dan noodles topped with crispy lotus chips and charred bok choy',
+        imageKey: 'wokNoodles',
+        imageAlt:
+          'Hand-pulled dan dan noodles topped with crispy lotus chips and charred bok choy',
       },
       {
         id: 'chinese-truffle-har-gow',
@@ -263,7 +338,7 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
         priceInr: 820,
         dietary: 'veg',
         courseNote: 'Dim Sum Selection',
-        image: truffleDimsumImg,
+        imageKey: 'dimsumTruffle',
         imageAlt: 'Bamboo steamer of handcrafted Asian crystal dumplings',
       },
       {
@@ -276,8 +351,9 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
         dietary: 'veg',
         isChefSpecial: true,
         courseNote: 'Primi Piatti',
-        image: saffronRisottoImg,
-        imageAlt: 'Creamy saffron risotto topped with roasted chanterelles and fried sage leaves',
+        imageKey: 'saffronRisotto',
+        imageAlt:
+          'Creamy saffron risotto topped with roasted chanterelles and fried sage leaves',
       },
       {
         id: 'italian-burrata-tartine',
@@ -288,7 +364,7 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
         priceInr: 890,
         dietary: 'veg',
         courseNote: 'Antipasti',
-        image: heirloomBurrataImg,
+        imageKey: 'burrataHeirloom',
         imageAlt: 'Creamy burrata and roasted tomatoes with grilled country sourdough',
       },
       {
@@ -300,7 +376,7 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
         priceInr: 640,
         dietary: 'veg',
         courseNote: 'Patisserie',
-        image: chocolateChaiTartImg,
+        imageKey: 'chocolateChaiTart',
         imageAlt: 'Rich dark chocolate tartlet topped with crushed green pistachios',
       },
       {
@@ -308,13 +384,14 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
         name: 'Smoked Saffron & Rosewater Old Fashioned',
         category: 'Beverages',
         description:
-          'House zero-proof botanical spirit or aged reserve spirit infused with saffron threads, Damascus rose petals, and charred blood orange.',
+          'House botanical spirit infused with saffron threads, Damascus rose petals, and charred blood orange.',
         priceInr: 720,
         dietary: 'veg',
         isBestseller: true,
         courseNote: 'Signature Pour',
-        image: botanicalCocktailImg,
-        imageAlt: 'Cut crystal rocks glass with smoked saffron botanical drink and dried blood orange',
+        imageKey: 'botanicalCocktail',
+        imageAlt:
+          'Cut crystal rocks glass with smoked saffron botanical drink and dried blood orange',
       },
       {
         id: 'bev-tamarind-spritz',
@@ -326,86 +403,34 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
         dietary: 'veg',
         isChefSpecial: true,
         courseNote: 'Zero-Proof Craft',
-        image: tamarindSpritzImg,
-        imageAlt: 'Fluted coupe glass of sparkling yuzu and roasted tamarind botanical spritz with rosemary',
+        imageKey: 'tamarindSpritz',
+        imageAlt:
+          'Fluted coupe glass of sparkling yuzu and roasted tamarind botanical spritz with rosemary',
       },
     ],
   },
+  // Offers stays hidden until the client supplies real seasonal packages
   offers: {
     eyebrow: 'Curated Experiences',
     heading: 'Seasonal Tables & Dining Privileges.',
-    intro:
-      'Sample promotional dining showcases illustrating how seasonal menus, tasting evenings, and group celebrations can be highlighted.',
-    demoNotice:
-      'Illustrative Demo Offers — Sample packages presented for website demonstration purposes only.',
-    items: [
-      {
-        id: 'offer-chef-table',
-        kicker: "Chef's Special",
-        title: 'Seven-Course Tasting Journey',
-        subtitle: 'An intimate evening curated at the open kitchen pass',
-        description:
-          'Experience seven seasonal small plates pairing European technique with Indian heirloom spices, introduced personally by our culinary team.',
-        availability: 'Tue – Thu · Dinner Service (7:00 PM)',
-        priceLabel: '₹3,800 per guest (Demo Rate)',
-        image: chefPlatingImg,
-        imageAlt: 'Head chef plating a delicate fine-dining tasting course at the marble pass',
-        inquiryNote: "Interested in Chef's Seven-Course Tasting Journey (demo offer).",
-      },
-      {
-        id: 'offer-weekend-salon',
-        kicker: 'Weekend Dining',
-        title: 'Sunday Heritage Luncheon',
-        subtitle: 'Three relaxed afternoon courses with botanical pairings',
-        description:
-          'Gather beneath natural daylight for sourdough kulchas, handi dum dishes, Milanese risotto, and handcrafted zero-proof spritzes.',
-        availability: 'Sat & Sun · 12:00 PM – 3:30 PM',
-        priceLabel: '₹2,150 per guest (Demo Rate)',
-        image: aboutInteriorImg,
-        imageAlt: 'Sunlit restaurant dining salon prepared for weekend afternoon service',
-        inquiryNote: 'Interested in the Weekend Heritage Luncheon (demo offer).',
-      },
-      {
-        id: 'offer-family-feast',
-        kicker: 'Family Dining Package',
-        title: 'The Grand Sharing Table',
-        subtitle: 'Designed for groups of four to six guests',
-        description:
-          'A celebratory table spread featuring shared starters, copper-pot saffron dum biryani, slow-braised lamb rack, and warm cacao tarts.',
-        availability: 'Daily · Lunch & Dinner',
-        priceLabel: '₹7,600 for 4 guests (Demo Rate)',
-        image: malabarBiryaniImg,
-        imageAlt: 'Traditional brass handi biryani and sharing dishes for family table dining',
-        inquiryNote: 'Interested in The Grand Sharing Table for 4–6 guests (demo offer).',
-      },
-      {
-        id: 'offer-seasonal-harvest',
-        kicker: 'Seasonal Harvest',
-        title: 'Autumn Truffle & Saffron Edit',
-        subtitle: 'Limited-season plates featuring fresh autumn fungi',
-        description:
-          'Celebrate peak chanterelles, black Perigord truffle shavings, and single-harvest Pampore saffron across four dedicated menu creations.',
-        availability: 'Limited Season · Evening Service',
-        priceLabel: 'À la carte from ₹890 (Demo Rate)',
-        image: saffronRisottoImg,
-        imageAlt: 'Saffron and wild chanterelle mushroom risotto garnished with crispy sage',
-        inquiryNote: 'Interested in the Autumn Truffle & Saffron Seasonal Edit (demo offer).',
-      },
-    ],
+    intro: 'Seasonal tasting menus, weekend dining, and private celebration tables.',
+    ctaLabel: 'Inquire for This Table',
+    items: [],
   },
   gallery: {
     eyebrow: 'Visual Archive',
     heading: 'Inside the Dining Room & Kitchen.',
     intro:
-      'Click any frame to open the editorial lightbox. Navigate with arrow keys or touch controls.',
+      'Click any frame to open the editorial lightbox. Navigate with arrow keys or swipe controls.',
     items: [
       {
         id: 'gal-dining-dusk',
         title: 'Twilight Table Service',
         category: 'Dining Room',
         caption: 'Candlelit evening atmosphere overlooking the main dining floor.',
-        image: heroDiningImg,
-        imageAlt: 'Candlelit dining table with signature dish and crystal stemware at dusk',
+        imageKey: 'hero',
+        imageAlt:
+          'Candlelit dining table with signature dish and crystal stemware at dusk',
         spanClass: 'lg:col-span-7 lg:row-span-2',
       },
       {
@@ -413,7 +438,7 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
         title: 'Precision at the Marble Pass',
         category: 'Kitchen',
         caption: 'Final garnishes placed with brass tweezers moments before service.',
-        image: chefPlatingImg,
+        imageKey: 'chef',
         imageAlt: 'Head chef plating a course at the sunlit marble kitchen pass',
         spanClass: 'lg:col-span-5',
       },
@@ -422,8 +447,9 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
         title: 'The Arched Limestone Salon',
         category: 'Interiors',
         caption: 'Warm walnut woodwork, minimalist brass pendants, and linen tables.',
-        image: aboutInteriorImg,
-        imageAlt: 'Architectural view of Maison Restaurant dining room with arched windows',
+        imageKey: 'about',
+        imageAlt:
+          'Architectural view of Maison Restaurant dining room with arched windows',
         spanClass: 'lg:col-span-5',
       },
       {
@@ -431,8 +457,9 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
         title: 'Malabar Saffron Velouté',
         category: 'Food',
         caption: 'Crispy-skinned sea bass resting on velvety golden saffron emulsion.',
-        image: saffronSeaBassImg,
-        imageAlt: 'Pan-seared sea bass over golden saffron velouté with charred asparagus',
+        imageKey: 'saffronSeaBass',
+        imageAlt:
+          'Pan-seared sea bass over golden saffron velouté with charred asparagus',
         spanClass: 'lg:col-span-4',
       },
       {
@@ -440,8 +467,9 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
         title: 'The Saffron & Rosewater Bar',
         category: 'Drinks & Desserts',
         caption: 'Smoked botanical infusions served over hand-carved crystal ice.',
-        image: botanicalCocktailImg,
-        imageAlt: 'Smoked saffron and rosewater cocktail in cut crystal glass on walnut bar',
+        imageKey: 'botanicalCocktail',
+        imageAlt:
+          'Smoked saffron and rosewater cocktail in cut crystal glass on walnut bar',
         spanClass: 'lg:col-span-4',
       },
       {
@@ -449,7 +477,7 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
         title: 'Valrhona & Cardamom Patisserie',
         category: 'Drinks & Desserts',
         caption: 'Dark chocolate masala chai tart finished with edible gold leaf.',
-        image: chocolateChaiTartImg,
+        imageKey: 'chocolateChaiTart',
         imageAlt: 'Dark chocolate and masala chai ganache tart with pistachio crumble',
         spanClass: 'lg:col-span-4',
       },
@@ -458,8 +486,9 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
         title: 'Hand-Hammered Brass Dum Handi',
         category: 'Food',
         caption: 'Aromatic basmati rice sealed beneath golden flaky pastry.',
-        image: malabarBiryaniImg,
-        imageAlt: 'Brass handi saffron biryani topped with caramelized onions and rose petals',
+        imageKey: 'malabarBiryani',
+        imageAlt:
+          'Brass handi saffron biryani topped with caramelized onions and rose petals',
         spanClass: 'lg:col-span-6',
       },
       {
@@ -467,100 +496,169 @@ export const DEFAULT_RESTAURANT_CONFIG: RestaurantConfig = {
         title: 'Steamed Truffle Crystal Dumplings',
         category: 'Food',
         caption: 'Delicate wild mushroom parcels accompanied by aged chili crisp.',
-        image: truffleDimsumImg,
+        imageKey: 'dimsumTruffle',
         imageAlt: 'Crystal dumplings inside bamboo steamer with chili dipping oil',
         spanClass: 'lg:col-span-6',
       },
     ],
   },
+  // Testimonials stays hidden until client supplies verified reviews (verified: true)
   testimonials: {
     eyebrow: 'Guest Perspectives',
     heading: 'Words from the Table.',
-    demoNotice:
-      'Sample Testimonials (Illustrative Demo Content) — The reviews and ratings below are fictional examples created strictly to demonstrate layout and typography.',
-    items: [
-      {
-        id: 'test-1',
-        guestName: 'Ananya Deshmukh',
-        visitContext: 'Sample Review · Evening Tasting',
-        rating: 5,
-        quote:
-          'From the truffle kulcha to the saffron sea bass, every plate felt measured and deeply comforting. The quiet candlelit room made our anniversary unforgettable.',
-      },
-      {
-        id: 'test-2',
-        guestName: 'Rohan & Claire Mehta',
-        visitContext: 'Sample Review · Weekend Lunch',
-        rating: 5,
-        quote:
-          'Rarely does a dining room balance European restraint and Indian warmth so naturally. The tamarind yuzu spritz and masala chai tart are essential.',
-      },
-      {
-        id: 'test-3',
-        guestName: 'Vikramaditya Kapoor',
-        visitContext: 'Sample Review · Private Celebration',
-        rating: 5,
-        quote:
-          'Attentive without ever feeling intrusive. Pacing between courses was effortless, and the Pardah Saffron Dum Biryani arrived piping hot at the table.',
-      },
-    ],
+    items: [],
   },
+  openingHoursSchedule: [
+    {
+      dayIndex: 1,
+      dayName: 'Monday',
+      shortName: 'Mon',
+      schemaDay: 'Monday',
+      isClosed: true,
+      closedNote: 'Closed for Kitchen Prep',
+      windows: [],
+    },
+    {
+      dayIndex: 2,
+      dayName: 'Tuesday',
+      shortName: 'Tue',
+      schemaDay: 'Tuesday',
+      isClosed: false,
+      windows: TUE_TO_FRI_WINDOWS,
+    },
+    {
+      dayIndex: 3,
+      dayName: 'Wednesday',
+      shortName: 'Wed',
+      schemaDay: 'Wednesday',
+      isClosed: false,
+      windows: TUE_TO_FRI_WINDOWS,
+    },
+    {
+      dayIndex: 4,
+      dayName: 'Thursday',
+      shortName: 'Thu',
+      schemaDay: 'Thursday',
+      isClosed: false,
+      windows: TUE_TO_FRI_WINDOWS,
+    },
+    {
+      dayIndex: 5,
+      dayName: 'Friday',
+      shortName: 'Fri',
+      schemaDay: 'Friday',
+      isClosed: false,
+      windows: TUE_TO_FRI_WINDOWS,
+    },
+    {
+      dayIndex: 6,
+      dayName: 'Saturday',
+      shortName: 'Sat',
+      schemaDay: 'Saturday',
+      isClosed: false,
+      windows: WEEKEND_WINDOWS,
+    },
+    {
+      dayIndex: 0,
+      dayName: 'Sunday',
+      shortName: 'Sun',
+      schemaDay: 'Sunday',
+      isClosed: false,
+      windows: WEEKEND_WINDOWS,
+    },
+  ],
   reservation: {
     eyebrow: 'Table Reservations',
     heading: 'Reserve Your Evening at Maison.',
     intro:
-      'Select your preferred date, seating window, and party size. Submitting prepares a structured reservation request ready to send via WhatsApp to our concierge desk.',
+      'Select your preferred date, seating window, and party size. Our hospitality desk reviews every request and confirms availability directly.',
+    timeZone: 'Asia/Kolkata',
     maxPartySize: 12,
     advanceBookingDays: 60,
-    timeSlots: [
-      '12:30 PM (Lunch)',
-      '1:30 PM (Lunch)',
-      '2:30 PM (Late Lunch)',
-      '7:00 PM (First Seating)',
-      '8:00 PM (Prime Evening)',
-      '9:15 PM (Late Evening)',
-      '10:00 PM (Nightcap Seating)',
-    ],
+    minLeadMinutes: 120,
     confirmationNotice:
       'Reservation requests are enquiries only and are not confirmed until our hospitality desk verifies availability and replies directly.',
     seatingPolicy: [
       'Tables are held for 15 minutes past the requested seating time.',
-      'For parties exceeding 12 guests or private salon buyouts, please contact our team directly.',
+      'For parties exceeding 12 guests or private salon buyouts, please call our team directly.',
       'Dietary allergies and celebrations noted below are shared with the kitchen ahead of arrival.',
     ],
+    largePartyMessage:
+      'For parties larger than 12 guests or private dining rooms, please call our hospitality desk directly so we can tailor seating for your group.',
+    privacyConsentLabel:
+      'I agree to the Privacy Policy for processing this reservation request.',
+    submitLabel: 'Send Reservation Request',
+    submittingLabel: 'Sending Request...',
   },
   ordering: {
     heading: 'Your Order Enquiry',
+    maxQuantityPerItem: 20,
     taxRatePercent: 5,
-    taxLabel: 'Estimated GST (5%)',
+    pricesIncludeGst: false,
+    taxLabel: 'Estimated GST (5% excl. in menu price)',
     enquiryNotice:
-      'Order Notice: Submitting creates a WhatsApp order enquiry only. Orders are not accepted or confirmed until verified by the restaurant.',
+      'Order Notice: Submitting prepares a WhatsApp order enquiry only. Orders are not accepted or confirmed until verified by the restaurant.',
+    emptyTitle: 'Your order bag is empty',
+    emptyDescription:
+      'Explore our signature dishes or digital menu to prepare a WhatsApp order enquiry.',
+    browseMenuLabel: 'Browse Digital Menu',
+    pickupLabel: 'Self-Pickup',
+    deliveryLabel: 'Delivery Enquiry',
+    whatsappCtaLabel: 'Send Order Enquiry via WhatsApp',
+    clearCartLabel: 'Clear Cart',
+    clearCartConfirmPrompt: 'Remove all items from your order bag?',
   },
   contact: {
     eyebrow: 'Location & Hospitality Desk',
     heading: 'Visit Maison Restaurant.',
     intro:
-      'Situated amidst heritage limestone facades and quiet tree-lined lanes. Reach us directly for private dining, dietary inquiries, or directions.',
-    addressLines: ['18 Rope Walk Lane, Kala Ghoda', 'Fort, Mumbai 400001'],
-    cityCountry: 'Maharashtra, India (Demo Address)',
-    googleMapsDirectionsUrl:
-      'https://www.google.com/maps/search/?api=1&query=Kala+Ghoda+Fort+Mumbai+400001',
-    phoneDisplay: '+91 22 4000 8400',
-    phoneRaw: '+912240008400',
-    whatsappNumber: '919820008400',
-    email: 'concierge@maison-demo.example',
-    openingHours: [
-      { days: 'Tuesday – Friday', hours: '12:00 PM – 3:30 PM · 7:00 PM – 11:30 PM' },
-      { days: 'Saturday – Sunday', hours: '12:00 PM – 4:00 PM · 6:30 PM – 11:45 PM' },
-      { days: 'Monday', hours: 'Closed for Kitchen Prep' },
+      'Reach our hospitality desk for private dining, dietary queries, or directions.',
+    addressLines: [
+      'TODO_CLIENT: Street Address & Building Name',
+      'TODO_CLIENT: Neighbourhood, City PIN',
     ],
+    cityCountry: 'India',
+    googleMapsDirectionsUrl: 'TODO_CLIENT: https://maps.google.com/?q=Your+Restaurant',
+    googleMapsEmbedUrl: '',
+    phoneDisplay: 'TODO_CLIENT: +91 XX XXXX XXXX',
+    phoneRaw: 'TODO_CLIENT_PHONE',
+    whatsappNumber: 'TODO_CLIENT_WHATSAPP',
+    email: 'TODO_CLIENT: reservations@yourdomain.com',
     social: {
-      instagramUrl: 'https://instagram.com',
-      instagramHandle: '@maison.dining.demo',
-      facebookUrl: 'https://facebook.com',
-      facebookHandle: 'Maison Dining Showcase',
+      instagramUrl: 'TODO_CLIENT: https://instagram.com/yourhandle',
+      instagramHandle: 'TODO_CLIENT: @maisonrestaurant',
+      facebookUrl: 'TODO_CLIENT: https://facebook.com/yourpage',
+      facebookHandle: 'TODO_CLIENT: Maison Restaurant',
     },
+    formHeading: 'Send a Hospitality Enquiry',
     formNotice:
-      'Demo Contact Form: No automated backend server is connected. Submitting validates your message and prepares an instant Email or WhatsApp draft you can send directly.',
+      'Our concierge team responds to private dining, dietary, and general enquiries during service hours.',
+    privacyConsentLabel: 'I agree to the Privacy Policy for responding to my enquiry.',
+    submitLabel: 'Send Enquiry',
+    submittingLabel: 'Sending Enquiry...',
+  },
+  legal: {
+    entityName: 'TODO_CLIENT: Registered Legal Entity Name',
+    fssaiLicense: 'TODO_CLIENT: 14-digit FSSAI Licence Number',
+    gstin: 'TODO_CLIENT: 15-character GSTIN',
+    privacyPolicy: {
+      title: 'Privacy Policy',
+      lastUpdated: 'TODO_CLIENT: Policy Effective Date',
+      paragraphs: [
+        'Maison Restaurant collects the contact details you voluntarily submit through our reservation and enquiry forms—such as your name, email address, phone number, preferred dining date, and dietary notes—solely to respond to your request and coordinate hospitality service.',
+        'We do not sell, rent, or trade guest contact information with third-party marketers. Form submissions are transmitted securely over HTTPS to our hospitality inbox and retained only as long as necessary to administer bookings and comply with applicable Indian hospitality regulations.',
+        'Our website uses privacy-respecting, cookieless performance analytics. Order bag selections are stored only in your own browser storage for your convenience and can be cleared at any time.',
+        'To request access, correction, or deletion of any enquiry details you have submitted, please contact our hospitality desk using the email or phone number listed on this website.',
+      ],
+    },
+    termsOfService: {
+      title: 'Terms of Service',
+      lastUpdated: 'TODO_CLIENT: Terms Effective Date',
+      paragraphs: [
+        'Submitting a reservation request or WhatsApp order enquiry through this website constitutes an enquiry only. No table booking or food order is confirmed until acknowledged directly by Maison Restaurant.',
+        'Menu availability, seasonal ingredients, and INR prices are subject to change without prior notice. Please inform our service team of any food allergies or severe dietary restrictions before placing an order.',
+        'For large group reservations, private dining buyouts, or special tasting menus, separate cancellation or advance deposit terms may be communicated directly by our hospitality desk.',
+      ],
+    },
   },
 };

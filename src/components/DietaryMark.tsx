@@ -12,10 +12,9 @@ export function DietaryMark({
   tone = 'light',
 }: DietaryMarkProps) {
   const isVeg = dietary === 'veg';
-  const borderClass = isVeg ? 'border-[#15803D]' : 'border-[#991B1B]';
-  const dotClass = isVeg ? 'bg-[#15803D]' : 'bg-[#991B1B]';
-  const textClass =
-    tone === 'dark' ? 'text-brand-beige' : 'text-brand-charcoal/75';
+  const borderClass = isVeg ? 'border-brand-success' : 'border-brand-danger';
+  const dotClass = isVeg ? 'bg-brand-success' : 'bg-brand-danger';
+  const textClass = tone === 'dark' ? 'text-brand-beige' : 'text-brand-charcoal/75';
 
   return (
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">

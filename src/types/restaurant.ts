@@ -1,3 +1,5 @@
+import type { ImageAssetKey } from '../assets/imageManifest';
+
 export type MenuCategory =
   | 'Starters'
   | 'Main Course'
@@ -20,7 +22,7 @@ export interface MenuItem {
   isBestseller?: boolean;
   isChefSpecial?: boolean;
   courseNote?: string;
-  image: string;
+  imageKey: ImageAssetKey;
   imageAlt: string;
 }
 
@@ -32,7 +34,7 @@ export interface SpecialOffer {
   description: string;
   availability: string;
   priceLabel: string;
-  image: string;
+  imageKey: ImageAssetKey;
   imageAlt: string;
   inquiryNote: string;
 }
@@ -42,7 +44,7 @@ export interface GalleryItem {
   title: string;
   category: 'Food' | 'Interiors' | 'Dining Room' | 'Kitchen' | 'Drinks & Desserts';
   caption: string;
-  image: string;
+  imageKey: ImageAssetKey;
   imageAlt: string;
   spanClass: string;
 }
@@ -53,11 +55,32 @@ export interface TestimonialItem {
   visitContext: string;
   rating: number;
   quote: string;
+  verified: boolean;
 }
 
-export interface OpeningHourEntry {
-  days: string;
-  hours: string;
+export interface ReservationSlotRule {
+  label: string;
+  time24: string;
+}
+
+export interface ServiceWindow {
+  service: 'Lunch' | 'Dinner';
+  displayOpen: string;
+  displayClose: string;
+  displayRange: string;
+  schemaOpen24: string;
+  schemaClose24: string;
+  slots: ReservationSlotRule[];
+}
+
+export interface WeekdaySchedule {
+  dayIndex: number; // 0 = Sun, 1 = Mon, ... 6 = Sat
+  dayName: string;
+  shortName: string;
+  schemaDay: string;
+  isClosed: boolean;
+  closedNote?: string;
+  windows: ServiceWindow[];
 }
 
 export interface NavLinkItem {
@@ -65,13 +88,18 @@ export interface NavLinkItem {
   href: string;
 }
 
+export interface LegalSectionContent {
+  title: string;
+  lastUpdated: string;
+  paragraphs: string[];
+}
+
 export interface RestaurantConfig {
   brand: {
     name: string;
     shortWordmark: string;
     monogram: string;
-    established: string;
-    demoBannerText: string;
+    tagline: string;
     footerIntro: string;
     copyrightText: string;
   };
@@ -81,29 +109,45 @@ export interface RestaurantConfig {
       ivory: string;
       gold: string;
       goldAccessible: string;
+      goldHover: string;
       beige: string;
       white: string;
+      surfaceDark: string;
+      surfaceDarkElevated: string;
+      success: string;
+      danger: string;
     };
     typography: {
       serifFont: string;
       sansFont: string;
     };
   };
+  seo: {
+    title: string;
+    description: string;
+    servesCuisine: string[];
+    priceRange: string;
+    geo: {
+      latitude: string;
+      longitude: string;
+    };
+  };
   navigation: {
     links: NavLinkItem[];
     primaryCtaLabel: string;
     primaryCtaHref: string;
+    orderBagLabel: string;
   };
   hero: {
     headline: string;
     subtitle: string;
     locationLabel: string;
-    openingHoursSummary: string;
     primaryCtaLabel: string;
     primaryCtaHref: string;
     secondaryCtaLabel: string;
     secondaryCtaHref: string;
-    image: string;
+    scrollPrompt: string;
+    imageKey: ImageAssetKey;
     imageAlt: string;
   };
   about: {
@@ -115,7 +159,7 @@ export interface RestaurantConfig {
       title: string;
       detail: string;
     }[];
-    image: string;
+    imageKey: ImageAssetKey;
     imageAlt: string;
     caption: string;
   };
@@ -123,13 +167,26 @@ export interface RestaurantConfig {
     eyebrow: string;
     heading: string;
     intro: string;
+    exploreLinkLabel: string;
+    bestsellerLabel: string;
+    chefSpecialLabel: string;
+    addButtonLabel: string;
   };
   menu: {
     eyebrow: string;
     heading: string;
     intro: string;
-    demoNotice: string;
+    notice: string;
     currencySymbol: string;
+    searchPlaceholder: string;
+    emptyHeading: string;
+    emptyBody: string;
+    emptyResetLabel: string;
+    dietaryLabels: {
+      all: string;
+      veg: string;
+      nonVeg: string;
+    };
     categories: ('All' | MenuCategory)[];
     items: MenuItem[];
   };
@@ -137,7 +194,7 @@ export interface RestaurantConfig {
     eyebrow: string;
     heading: string;
     intro: string;
-    demoNotice: string;
+    ctaLabel: string;
     items: SpecialOffer[];
   };
   gallery: {
@@ -149,24 +206,39 @@ export interface RestaurantConfig {
   testimonials: {
     eyebrow: string;
     heading: string;
-    demoNotice: string;
     items: TestimonialItem[];
   };
+  openingHoursSchedule: WeekdaySchedule[];
   reservation: {
     eyebrow: string;
     heading: string;
     intro: string;
+    timeZone: string;
     maxPartySize: number;
     advanceBookingDays: number;
-    timeSlots: string[];
+    minLeadMinutes: number;
     confirmationNotice: string;
     seatingPolicy: string[];
+    largePartyMessage: string;
+    privacyConsentLabel: string;
+    submitLabel: string;
+    submittingLabel: string;
   };
   ordering: {
     heading: string;
+    maxQuantityPerItem: number;
     taxRatePercent: number;
+    pricesIncludeGst: boolean;
     taxLabel: string;
     enquiryNotice: string;
+    emptyTitle: string;
+    emptyDescription: string;
+    browseMenuLabel: string;
+    pickupLabel: string;
+    deliveryLabel: string;
+    whatsappCtaLabel: string;
+    clearCartLabel: string;
+    clearCartConfirmPrompt: string;
   };
   contact: {
     eyebrow: string;
@@ -175,17 +247,28 @@ export interface RestaurantConfig {
     addressLines: string[];
     cityCountry: string;
     googleMapsDirectionsUrl: string;
+    googleMapsEmbedUrl: string;
     phoneDisplay: string;
     phoneRaw: string;
     whatsappNumber: string;
     email: string;
-    openingHours: OpeningHourEntry[];
     social: {
       instagramUrl: string;
       instagramHandle: string;
       facebookUrl: string;
       facebookHandle: string;
     };
+    formHeading: string;
     formNotice: string;
+    privacyConsentLabel: string;
+    submitLabel: string;
+    submittingLabel: string;
+  };
+  legal: {
+    entityName: string;
+    fssaiLicense: string;
+    gstin: string;
+    privacyPolicy: LegalSectionContent;
+    termsOfService: LegalSectionContent;
   };
 }

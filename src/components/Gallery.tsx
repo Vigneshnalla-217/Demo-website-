@@ -1,14 +1,32 @@
-import { useCallback, useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
+import { lazy, Suspense, useCallback, useRef, useState } from 'react';
+import { Expand } from 'lucide-react';
 import { useRestaurant } from '../context/RestaurantContext';
 import { EditorialImage } from './EditorialImage';
+
+const GalleryLightbox = lazy(() => import('./GalleryLightbox'));
 
 export function Gallery() {
   const { config } = useRestaurant();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const triggerRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const lastTriggerIdx = useRef<number | null>(null);
+
   const items = config.gallery.items;
 
-  const closeLightbox = useCallback(() => setSelectedIndex(null), []);
+  const openLightbox = useCallback((idx: number) => {
+    lastTriggerIdx.current = idx;
+    setSelectedIndex(idx);
+  }, []);
+
+  const closeLightbox = useCallback(() => {
+    setSelectedIndex(null);
+    const idx = lastTriggerIdx.current;
+    if (idx !== null) {
+      window.requestAnimationFrame(() => {
+        triggerRefs.current[idx]?.focus();
+      });
+    }
+  }, []);
 
   const showPrev = useCallback(() => {
     setSelectedIndex((prev) =>
@@ -19,19 +37,6 @@ export function Gallery() {
   const showNext = useCallback(() => {
     setSelectedIndex((prev) => (prev === null ? null : (prev + 1) % items.length));
   }, [items.length]);
-
-  useEffect(() => {
-    if (selectedIndex === null) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') closeLightbox();
-      if (event.key === 'ArrowLeft') showPrev();
-      if (event.key === 'ArrowRight') showNext();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedIndex, closeLightbox, showPrev, showNext]);
-
-  const activeItem = selectedIndex !== null ? items[selectedIndex] : null;
 
   return (
     <section
@@ -56,19 +61,22 @@ export function Gallery() {
           </p>
         </div>
 
-        {/* Asymmetric Editorial Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 auto-rows-[240px] md:auto-rows-[260px] gap-4 sm:gap-5">
           {items.map((item, idx) => (
             <button
               key={item.id}
+              ref={(el) => {
+                triggerRefs.current[idx] = el;
+              }}
               type="button"
-              onClick={() => setSelectedIndex(idx)}
+              onClick={() => openLightbox(idx)}
               aria-label={`View larger image: ${item.title}`}
               className={`group relative overflow-hidden bg-brand-beige text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-charcoal ${item.spanClass}`}
             >
               <EditorialImage
-                src={item.image}
+                imageKey={item.imageKey}
                 alt={item.imageAlt}
+                sizes="(min-width: 1024px) 45vw, (min-width: 640px) 50vw, 100vw"
                 fallbackTitle={item.title}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
               />
@@ -85,7 +93,7 @@ export function Gallery() {
                     {item.title}
                   </span>
                 </div>
-                <span className="w-9 h-9 inline-flex items-center justify-center border border-brand-white/40 bg-brand-charcoal/50 shrink-0">
+                <span className="w-11 h-11 inline-flex items-center justify-center border border-brand-white/40 bg-brand-charcoal/50 shrink-0">
                   <Expand className="w-4 h-4" aria-hidden="true" />
                 </span>
               </div>
@@ -94,104 +102,16 @@ export function Gallery() {
         </div>
       </div>
 
-      {/* Lightbox Modal */}
-      {activeItem && selectedIndex !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeItem.title}
-          className="fixed inset-0 z-50 bg-brand-charcoal/95 backdrop-blur-sm flex flex-col justify-between p-4 sm:p-8"
-          onClick={closeLightbox}
-        >
-          {/* Lightbox Top Bar */}
-          <div
-            className="flex items-center justify-between text-brand-ivory"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center gap-3 text-xs tracking-wider uppercase">
-              <span className="text-brand-gold font-semibold">{activeItem.category}</span>
-              <span aria-hidden="true">·</span>
-              <span className="tabular-nums text-brand-beige/80">
-                {String(selectedIndex + 1).padStart(2, '0')} /{' '}
-                {String(items.length).padStart(2, '0')}
-              </span>
-            </div>
-
-            <button
-              type="button"
-              onClick={closeLightbox}
-              aria-label="Close lightbox"
-              className="w-11 h-11 inline-flex items-center justify-center border border-brand-white/25 text-brand-white hover:bg-brand-white/10 transition-colors"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-
-          {/* Active Image Container */}
-          <div
-            className="relative flex-1 flex items-center justify-center my-4 min-h-0"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={showPrev}
-              aria-label="Previous gallery image"
-              className="hidden sm:inline-flex w-11 h-11 items-center justify-center border border-brand-white/25 bg-brand-charcoal/70 text-brand-white hover:bg-brand-gold hover:text-brand-charcoal transition-colors mr-4 shrink-0"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-
-            <div className="max-h-[72vh] max-w-5xl w-full h-full flex items-center justify-center overflow-hidden">
-              <EditorialImage
-                src={activeItem.image}
-                alt={activeItem.imageAlt}
-                fallbackTitle={activeItem.title}
-                className="max-h-[72vh] w-auto max-w-full object-contain"
-              />
-            </div>
-
-            <button
-              type="button"
-              onClick={showNext}
-              aria-label="Next gallery image"
-              className="hidden sm:inline-flex w-11 h-11 items-center justify-center border border-brand-white/25 bg-brand-charcoal/70 text-brand-white hover:bg-brand-gold hover:text-brand-charcoal transition-colors ml-4 shrink-0"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
-
-          {/* Caption & Mobile Controls */}
-          <div
-            className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-brand-ivory max-w-5xl mx-auto w-full"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div>
-              <h3 className="font-editorial text-2xl sm:text-3xl font-medium text-brand-white">
-                {activeItem.title}
-              </h3>
-              <p className="text-sm text-brand-beige/80 mt-1">{activeItem.caption}</p>
-            </div>
-
-            <div className="flex sm:hidden items-center gap-3">
-              <button
-                type="button"
-                onClick={showPrev}
-                aria-label="Previous image"
-                className="min-h-11 flex-1 inline-flex items-center justify-center gap-1 border border-brand-white/25 px-4 text-xs uppercase tracking-wider"
-              >
-                <ChevronLeft className="w-4 h-4" /> Prev
-              </button>
-              <button
-                type="button"
-                onClick={showNext}
-                aria-label="Next image"
-                className="min-h-11 flex-1 inline-flex items-center justify-center gap-1 border border-brand-white/25 px-4 text-xs uppercase tracking-wider"
-              >
-                Next <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
+      {selectedIndex !== null && (
+        <Suspense fallback={null}>
+          <GalleryLightbox
+            items={items}
+            selectedIndex={selectedIndex}
+            onClose={closeLightbox}
+            onPrev={showPrev}
+            onNext={showNext}
+          />
+        </Suspense>
       )}
     </section>
   );

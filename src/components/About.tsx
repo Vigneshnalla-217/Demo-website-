@@ -13,7 +13,6 @@ export function About() {
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-stretch">
-          {/* Left: Editorial Architectural Photograph */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -23,18 +22,18 @@ export function About() {
           >
             <div className="relative overflow-hidden bg-brand-beige aspect-[3/4] lg:flex-1">
               <EditorialImage
-                src={config.about.image}
+                imageKey={config.about.imageKey}
                 alt={config.about.imageAlt}
+                sizes="(min-width: 1024px) 42vw, 100vw"
                 fallbackTitle={config.brand.name}
                 className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.02]"
               />
             </div>
-            <p className="mt-3 text-xs text-brand-charcoal/65 tracking-wide">
+            <p className="mt-3 text-xs text-brand-charcoal/70 tracking-wide">
               {config.about.caption}
             </p>
           </motion.div>
 
-          {/* Right: Editorial Storytelling & Culinary Philosophy */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -62,7 +61,6 @@ export function About() {
               </div>
             </div>
 
-            {/* Editorial Pillars separated by subtle hairline dividers */}
             <div className="mt-10 pt-8 border-t border-brand-beige grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
               {config.about.pillars.map((pillar) => (
                 <div key={pillar.index} className="space-y-2">
@@ -74,7 +72,7 @@ export function About() {
                       {pillar.title}
                     </h3>
                   </div>
-                  <p className="text-sm text-brand-charcoal/72 leading-relaxed">
+                  <p className="text-sm text-brand-charcoal/75 leading-relaxed">
                     {pillar.detail}
                   </p>
                 </div>

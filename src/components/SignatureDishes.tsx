@@ -15,9 +15,7 @@ export function SignatureDishes() {
     setIsCartOpen,
   } = useRestaurant();
 
-  const signatureItems = config.menu.items
-    .filter((item) => item.isSignature)
-    .slice(0, 4);
+  const signatureItems = config.menu.items.filter((item) => item.isSignature).slice(0, 4);
 
   return (
     <section
@@ -50,31 +48,32 @@ export function SignatureDishes() {
                 e.preventDefault();
                 scrollToSection('#menu');
               }}
-              className="text-xs font-semibold tracking-wider uppercase text-brand-charcoal border-b border-brand-charcoal/40 pb-1 hover:border-brand-gold-deep hover:text-brand-gold-deep transition-colors whitespace-nowrap shrink-0"
+              className="min-h-11 inline-flex items-center text-xs font-semibold tracking-wider uppercase text-brand-charcoal border-b border-brand-charcoal/40 hover:border-brand-gold-deep hover:text-brand-gold-deep transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-brand-gold-deep"
             >
-              Explore Full Menu
+              {config.signatureDishes.exploreLinkLabel}
             </a>
             {totalItems > 0 && (
               <button
                 type="button"
                 onClick={() => setIsCartOpen(true)}
-                className="inline-flex items-center gap-2 px-4 py-2.5 bg-brand-charcoal text-brand-ivory text-xs font-semibold tracking-wider uppercase whitespace-nowrap shrink-0 hover:bg-brand-charcoal/85 transition-colors"
+                className="min-h-11 inline-flex items-center gap-2 px-4 py-2.5 bg-brand-charcoal text-brand-ivory text-xs font-semibold tracking-wider uppercase whitespace-nowrap shrink-0 hover:bg-brand-charcoal/85 transition-colors focus-visible:outline-2 focus-visible:outline-brand-gold-deep"
               >
                 <ShoppingBag className="w-3.5 h-3.5 text-brand-gold" aria-hidden="true" />
-                <span className="tabular-nums">Bag ({totalItems})</span>
+                <span className="tabular-nums">
+                  {config.navigation.orderBagLabel} ({totalItems})
+                </span>
               </button>
             )}
           </div>
         </div>
 
-        {/* 4 Signature Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
           {signatureItems.map((dish, idx) => {
             const qty = getItemQuantity(dish.id);
             const highlightLabel = dish.isBestseller
-              ? 'Bestseller'
+              ? config.signatureDishes.bestsellerLabel
               : dish.isChefSpecial
-                ? "Chef's Special"
+                ? config.signatureDishes.chefSpecialLabel
                 : dish.courseNote;
 
             return (
@@ -83,13 +82,18 @@ export function SignatureDishes() {
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                transition={{
+                  duration: 0.45,
+                  delay: idx * 0.06,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
                 className="group flex flex-col bg-brand-ivory/55 border border-brand-beige transition-transform duration-200 hover:-translate-y-0.5"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-brand-beige">
                   <EditorialImage
-                    src={dish.image}
+                    imageKey={dish.imageKey}
                     alt={dish.imageAlt}
+                    sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 100vw"
                     fallbackTitle={dish.name}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
@@ -97,7 +101,6 @@ export function SignatureDishes() {
 
                 <div className="flex-1 flex flex-col justify-between p-5">
                   <div>
-                    {/* Clean unboxed metadata line */}
                     <div className="flex items-center justify-between gap-3 mb-2.5">
                       <DietaryMark dietary={dish.dietary} />
                       {highlightLabel && (
@@ -111,7 +114,7 @@ export function SignatureDishes() {
                       {dish.name}
                     </h3>
 
-                    <p className="text-sm text-brand-charcoal/72 leading-relaxed mb-5">
+                    <p className="text-sm text-brand-charcoal/75 leading-relaxed mb-5">
                       {dish.description}
                     </p>
                   </div>
@@ -125,9 +128,9 @@ export function SignatureDishes() {
                       <button
                         type="button"
                         onClick={() => addToCart(dish)}
-                        className="min-h-10 px-4 py-2 bg-brand-charcoal text-brand-ivory text-xs font-semibold tracking-wider uppercase whitespace-nowrap shrink-0 hover:bg-brand-gold-deep transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-brand-gold-deep"
+                        className="min-h-11 px-4 py-2 bg-brand-charcoal text-brand-ivory text-xs font-semibold tracking-wider uppercase whitespace-nowrap shrink-0 hover:bg-brand-gold-deep transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-brand-gold-deep"
                       >
-                        Add to Order
+                        {config.signatureDishes.addButtonLabel}
                       </button>
                     ) : (
                       <div className="inline-flex items-center border border-brand-charcoal bg-brand-white">
@@ -135,7 +138,7 @@ export function SignatureDishes() {
                           type="button"
                           aria-label={`Decrease quantity of ${dish.name}`}
                           onClick={() => updateQuantity(dish.id, -1)}
-                          className="w-9 h-9 inline-flex items-center justify-center text-brand-charcoal hover:bg-brand-beige/50 transition-colors"
+                          className="w-11 h-11 inline-flex items-center justify-center text-brand-charcoal hover:bg-brand-beige/50 transition-colors focus-visible:outline-2 focus-visible:outline-brand-gold-deep"
                         >
                           <Minus className="w-3.5 h-3.5" />
                         </button>
@@ -146,7 +149,7 @@ export function SignatureDishes() {
                           type="button"
                           aria-label={`Increase quantity of ${dish.name}`}
                           onClick={() => updateQuantity(dish.id, 1)}
-                          className="w-9 h-9 inline-flex items-center justify-center text-brand-charcoal hover:bg-brand-beige/50 transition-colors"
+                          className="w-11 h-11 inline-flex items-center justify-center text-brand-charcoal hover:bg-brand-beige/50 transition-colors focus-visible:outline-2 focus-visible:outline-brand-gold-deep"
                         >
                           <Plus className="w-3.5 h-3.5" />
                         </button>

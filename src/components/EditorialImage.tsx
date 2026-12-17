@@ -1,25 +1,31 @@
 import { useState } from 'react';
 import { Utensils } from 'lucide-react';
+import { IMAGE_ASSETS, ImageAssetKey } from '../assets/imageManifest';
 
 interface EditorialImageProps {
-  src: string;
+  imageKey: ImageAssetKey;
   alt: string;
+  sizes: string;
   fallbackTitle?: string;
   className?: string;
   loading?: 'eager' | 'lazy';
+  priority?: boolean;
 }
 
 export function EditorialImage({
-  src,
+  imageKey,
   alt,
+  sizes,
   fallbackTitle,
   className = '',
   loading = 'lazy',
+  priority = false,
 }: EditorialImageProps) {
   const [hasError, setHasError] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+  const asset = IMAGE_ASSETS[imageKey];
 
-  if (hasError || !src) {
+  if (hasError || !asset) {
     return (
       <div
         role="img"
@@ -35,14 +41,30 @@ export function EditorialImage({
   }
 
   return (
-    <img
-      src={src}
-      alt={alt}
-      loading={loading}
-      referrerPolicy="no-referrer"
-      onLoad={() => setIsLoaded(true)}
-      onError={() => setHasError(true)}
-      className={`transition-opacity duration-500 ${isLoaded ? 'opacity-100' : 'opacity-90'} ${className}`}
-    />
+    <picture className="block w-full h-full relative bg-brand-beige/60 overflow-hidden">
+      {!isLoaded && !priority && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 bg-brand-beige/80 animate-pulse pointer-events-none"
+        />
+      )}
+      <source type="image/avif" srcSet={asset.avifSrcSet} sizes={sizes} />
+      <source type="image/webp" srcSet={asset.webpSrcSet} sizes={sizes} />
+      <img
+        src={asset.fallbackSrc}
+        alt={alt}
+        width={asset.width}
+        height={asset.height}
+        loading={priority ? 'eager' : loading}
+        decoding="async"
+        fetchPriority={priority ? 'high' : 'auto'}
+        referrerPolicy="no-referrer"
+        onLoad={() => setIsLoaded(true)}
+        onError={() => setHasError(true)}
+        className={`transition-opacity duration-300 ${
+          isLoaded || priority ? 'opacity-100' : 'opacity-0'
+        } ${className}`}
+      />
+    </picture>
   );
 }
